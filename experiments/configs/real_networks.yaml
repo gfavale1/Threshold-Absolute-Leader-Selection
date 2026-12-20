@@ -1,0 +1,30 @@
+schema: 1
+name: real_networks
+classification: experiment
+seeds:
+- 7
+- 19
+- 41
+repetitions: 3
+timeout_seconds: 1800
+output_dir: results
+algorithms:
+- name: optimized
+  arithmetic: float
+- name: random
+  arithmetic: exact
+- name: degree
+  arithmetic: exact
+compare_optimum: false
+compare_exact_trace: false
+max_exact_candidates: 16
+cases:
+- kind: real
+  dataset_ids:
+  - '*'
+  thresholds:
+    distribution: uniform_grid
+    denominator: 10
+  leaders:
+    strategy: highest_degree
+    count: 1

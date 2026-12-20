@@ -1,0 +1,85 @@
+schema: 1
+name: scalability
+classification: experiment
+seeds:
+- 7
+- 19
+- 41
+repetitions: 2
+timeout_seconds: 600
+output_dir: results
+algorithms:
+- name: optimized
+  arithmetic: float
+- name: reference
+  arithmetic: float
+compare_optimum: false
+compare_exact_trace: false
+max_exact_candidates: 16
+cases:
+- kind: synthetic
+  family: path
+  sizes:
+  - 100
+  - 250
+  - 500
+  graph_params: {}
+  thresholds: &id002
+    distribution: binary
+    p_one: 1/2
+  leaders:
+    strategy: random
+    count: 1
+- kind: synthetic
+  family: erdos_renyi
+  sizes:
+  - 100
+  - 250
+  - 500
+  graph_params:
+    p: 0.08
+  thresholds: &id001
+    distribution: uniform_grid
+    denominator: 10
+  leaders:
+    strategy: random
+    count: 1
+- kind: synthetic
+  family: barabasi_albert
+  sizes:
+  - 100
+  - 250
+  - 500
+  graph_params:
+    m: 3
+  thresholds: *id001
+  leaders:
+    strategy: random
+    count: 1
+- kind: synthetic
+  family: watts_strogatz
+  sizes:
+  - 100
+  - 250
+  - 500
+  graph_params:
+    k: 6
+    p: 0.1
+  thresholds: *id002
+  leaders:
+    strategy: random
+    count: 1
+- kind: synthetic
+  family: stochastic_block
+  sizes:
+  - 100
+  - 250
+  - 500
+  graph_params:
+    blocks: 4
+    p_in: 0.15
+    p_out: 0.025
+  thresholds: *id002
+  leaders:
+    strategy: random
+    count: 1

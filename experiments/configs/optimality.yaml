@@ -1,0 +1,57 @@
+schema: 1
+name: optimality
+classification: experiment
+seeds:
+- 7
+- 19
+repetitions: 2
+timeout_seconds: 120
+output_dir: results
+algorithms:
+- name: reference
+  arithmetic: exact
+- name: optimized
+  arithmetic: exact
+- name: random
+  arithmetic: exact
+- name: degree
+  arithmetic: exact
+- name: exact
+  arithmetic: exact
+compare_optimum: true
+compare_exact_trace: true
+max_exact_candidates: 16
+cases:
+- kind: synthetic
+  family: path
+  sizes:
+  - 6
+  - 10
+  graph_params: {}
+  thresholds: &id001
+    distribution: uniform_grid
+    denominator: 10
+  leaders:
+    strategy: random
+    count: 1
+- kind: synthetic
+  family: cycle
+  sizes:
+  - 6
+  - 10
+  graph_params: {}
+  thresholds: *id001
+  leaders:
+    strategy: random
+    count: 1
+- kind: synthetic
+  family: barabasi_albert
+  sizes:
+  - 8
+  - 12
+  graph_params:
+    m: 2
+  thresholds: *id001
+  leaders:
+    strategy: random
+    count: 1

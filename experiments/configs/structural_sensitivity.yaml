@@ -1,0 +1,120 @@
+schema: 1
+name: structural_sensitivity
+classification: experiment
+seeds:
+- 7
+- 19
+- 41
+repetitions: 2
+timeout_seconds: 180
+output_dir: results
+algorithms:
+- name: optimized
+  arithmetic: float
+- name: random
+  arithmetic: exact
+- name: degree
+  arithmetic: exact
+compare_optimum: false
+compare_exact_trace: false
+max_exact_candidates: 16
+cases:
+- kind: synthetic
+  family: path
+  sizes:
+  - 30
+  - 60
+  graph_params: {}
+  thresholds: &id001
+    distribution: uniform_grid
+    denominator: 10
+  leaders:
+    strategy: random
+    count: 1
+- kind: synthetic
+  family: cycle
+  sizes:
+  - 30
+  - 60
+  graph_params: {}
+  thresholds: *id001
+  leaders:
+    strategy: random
+    count: 1
+- kind: synthetic
+  family: star
+  sizes:
+  - 30
+  - 60
+  graph_params: {}
+  thresholds: *id001
+  leaders:
+    strategy: random
+    count: 1
+- kind: synthetic
+  family: tree
+  sizes:
+  - 30
+  - 60
+  graph_params: {}
+  thresholds: *id001
+  leaders:
+    strategy: random
+    count: 1
+- kind: synthetic
+  family: grid
+  sizes:
+  - 30
+  - 60
+  graph_params: {}
+  thresholds: *id001
+  leaders:
+    strategy: random
+    count: 1
+- kind: synthetic
+  family: erdos_renyi
+  sizes:
+  - 30
+  - 60
+  graph_params:
+    p: 0.2
+  thresholds: *id001
+  leaders:
+    strategy: random
+    count: 1
+- kind: synthetic
+  family: barabasi_albert
+  sizes:
+  - 30
+  - 60
+  graph_params:
+    m: 2
+  thresholds: *id001
+  leaders:
+    strategy: random
+    count: 1
+- kind: synthetic
+  family: watts_strogatz
+  sizes:
+  - 30
+  - 60
+  graph_params:
+    k: 4
+    p: 0.2
+  thresholds: *id001
+  leaders:
+    strategy: random
+    count: 1
+- kind: synthetic
+  family: stochastic_block
+  sizes:
+  - 30
+  - 60
+  graph_params:
+    blocks: 3
+    p_in: 0.4
+    p_out: 0.1
+  thresholds: *id001
+  leaders:
+    strategy: random
+    count: 1

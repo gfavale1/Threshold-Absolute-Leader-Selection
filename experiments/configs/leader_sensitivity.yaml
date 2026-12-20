@@ -1,0 +1,118 @@
+schema: 1
+name: leader_sensitivity
+classification: experiment
+seeds:
+- 7
+- 19
+- 41
+repetitions: 2
+timeout_seconds: 180
+output_dir: results
+algorithms:
+- name: optimized
+  arithmetic: float
+compare_optimum: false
+compare_exact_trace: false
+max_exact_candidates: 16
+cases:
+- kind: synthetic
+  family: barabasi_albert
+  sizes:
+  - 50
+  - 100
+  graph_params:
+    m: 2
+  thresholds: &id001
+    distribution: uniform_grid
+    denominator: 10
+  leaders:
+    strategy: random
+    count: 1
+- kind: synthetic
+  family: barabasi_albert
+  sizes:
+  - 50
+  - 100
+  graph_params:
+    m: 2
+  thresholds: *id001
+  leaders:
+    strategy: random
+    count: 5
+- kind: synthetic
+  family: barabasi_albert
+  sizes:
+  - 50
+  - 100
+  graph_params:
+    m: 2
+  thresholds: *id001
+  leaders:
+    strategy: random
+    count: 10
+- kind: synthetic
+  family: barabasi_albert
+  sizes:
+  - 50
+  - 100
+  graph_params:
+    m: 2
+  thresholds: *id001
+  leaders:
+    strategy: highest_degree
+    count: 1
+- kind: synthetic
+  family: barabasi_albert
+  sizes:
+  - 50
+  - 100
+  graph_params:
+    m: 2
+  thresholds: *id001
+  leaders:
+    strategy: highest_degree
+    count: 5
+- kind: synthetic
+  family: barabasi_albert
+  sizes:
+  - 50
+  - 100
+  graph_params:
+    m: 2
+  thresholds: *id001
+  leaders:
+    strategy: highest_degree
+    count: 10
+- kind: synthetic
+  family: barabasi_albert
+  sizes:
+  - 50
+  - 100
+  graph_params:
+    m: 2
+  thresholds: *id001
+  leaders:
+    strategy: lowest_degree
+    count: 1
+- kind: synthetic
+  family: barabasi_albert
+  sizes:
+  - 50
+  - 100
+  graph_params:
+    m: 2
+  thresholds: *id001
+  leaders:
+    strategy: lowest_degree
+    count: 5
+- kind: synthetic
+  family: barabasi_albert
+  sizes:
+  - 50
+  - 100
+  graph_params:
+    m: 2
+  thresholds: *id001
+  leaders:
+    strategy: lowest_degree
+    count: 10

@@ -1,0 +1,99 @@
+schema: 1
+name: thresholds
+classification: experiment
+seeds:
+- 7
+- 19
+- 41
+repetitions: 2
+timeout_seconds: 180
+output_dir: results
+algorithms:
+- name: optimized
+  arithmetic: float
+- name: random
+  arithmetic: exact
+- name: degree
+  arithmetic: exact
+compare_optimum: false
+compare_exact_trace: false
+max_exact_candidates: 16
+cases:
+- kind: synthetic
+  family: barabasi_albert
+  sizes:
+  - 30
+  - 60
+  graph_params:
+    m: 2
+  thresholds:
+    distribution: constant
+    value: 1/4
+  leaders:
+    strategy: random
+    count: 1
+- kind: synthetic
+  family: barabasi_albert
+  sizes:
+  - 30
+  - 60
+  graph_params:
+    m: 2
+  thresholds:
+    distribution: constant
+    value: 1/2
+  leaders:
+    strategy: random
+    count: 1
+- kind: synthetic
+  family: barabasi_albert
+  sizes:
+  - 30
+  - 60
+  graph_params:
+    m: 2
+  thresholds:
+    distribution: constant
+    value: 3/4
+  leaders:
+    strategy: random
+    count: 1
+- kind: synthetic
+  family: barabasi_albert
+  sizes:
+  - 30
+  - 60
+  graph_params:
+    m: 2
+  thresholds:
+    distribution: constant
+    value: '1'
+  leaders:
+    strategy: random
+    count: 1
+- kind: synthetic
+  family: barabasi_albert
+  sizes:
+  - 30
+  - 60
+  graph_params:
+    m: 2
+  thresholds:
+    distribution: binary
+    p_one: 1/2
+  leaders:
+    strategy: random
+    count: 1
+- kind: synthetic
+  family: barabasi_albert
+  sizes:
+  - 30
+  - 60
+  graph_params:
+    m: 2
+  thresholds:
+    distribution: uniform_grid
+    denominator: 10
+  leaders:
+    strategy: random
+    count: 1

@@ -1,0 +1,49 @@
+schema: 1
+name: reductions
+classification: validation
+seeds:
+- 7
+repetitions: 1
+timeout_seconds: 60
+output_dir: results
+algorithms:
+- name: reference
+  arithmetic: exact
+- name: optimized
+  arithmetic: exact
+- name: optimized
+  arithmetic: float
+- name: reference
+  arithmetic: float
+- name: exact
+  arithmetic: exact
+compare_optimum: true
+compare_exact_trace: true
+max_exact_candidates: 16
+cases:
+- kind: reduction
+  family: path
+  sizes:
+  - 3
+  - 5
+  graph_params: {}
+  reduction: vertex_cover
+- kind: reduction
+  family: path
+  sizes:
+  - 3
+  - 5
+  graph_params: {}
+  reduction: dominating_set
+- kind: reduction
+  family: complete
+  sizes:
+  - 4
+  graph_params: {}
+  reduction: vertex_cover
+- kind: reduction
+  family: complete
+  sizes:
+  - 4
+  graph_params: {}
+  reduction: dominating_set

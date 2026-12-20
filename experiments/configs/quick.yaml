@@ -1,0 +1,44 @@
+schema: 1
+name: quick
+classification: validation
+seeds:
+- 7
+repetitions: 1
+timeout_seconds: 90
+output_dir: results
+algorithms:
+- name: optimized
+  arithmetic: exact
+- name: optimized
+  arithmetic: float
+compare_optimum: true
+compare_exact_trace: true
+max_exact_candidates: 16
+cases:
+- kind: theory
+  family: greedy_lower_bound
+  sizes:
+  - 3
+  - 4
+- kind: theory
+  family: exponential_deficit
+  sizes:
+  - 20
+- kind: reduction
+  family: path
+  sizes:
+  - 4
+  graph_params: {}
+  reduction: dominating_set
+- kind: synthetic
+  family: barabasi_albert
+  sizes:
+  - 8
+  graph_params:
+    m: 2
+  thresholds:
+    distribution: uniform_grid
+    denominator: 6
+  leaders:
+    strategy: random
+    count: 2

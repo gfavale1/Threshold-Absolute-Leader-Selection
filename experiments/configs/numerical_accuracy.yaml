@@ -1,0 +1,55 @@
+schema: 1
+name: numerical_accuracy
+classification: validation
+seeds:
+- 7
+repetitions: 1
+timeout_seconds: 120
+output_dir: results
+algorithms:
+- name: reference
+  arithmetic: exact
+- name: optimized
+  arithmetic: exact
+- name: optimized
+  arithmetic: float
+- name: reference
+  arithmetic: float
+compare_optimum: true
+compare_exact_trace: true
+max_exact_candidates: 16
+cases:
+- kind: theory
+  family: triangle
+  sizes:
+  - 20
+  - 53
+  - 60
+  - 200
+- kind: theory
+  family: exponential_deficit
+  sizes:
+  - 5
+  - 20
+  - 40
+- kind: theory
+  family: greedy_lower_bound
+  sizes:
+  - 2
+  - 3
+- kind: synthetic
+  family: path
+  sizes:
+  - 8
+  - 12
+  graph_params: {}
+  thresholds:
+    distribution: choices
+    values:
+    - '0'
+    - 1/3
+    - 1/2
+    - '1'
+  leaders:
+    strategy: random
+    count: 1

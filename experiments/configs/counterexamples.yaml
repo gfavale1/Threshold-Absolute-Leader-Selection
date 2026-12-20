@@ -1,0 +1,42 @@
+schema: 1
+name: counterexamples
+classification: validation
+seeds:
+- 7
+repetitions: 1
+timeout_seconds: 180
+output_dir: results
+algorithms:
+- name: optimized
+  arithmetic: exact
+- name: optimized
+  arithmetic: float
+compare_optimum: true
+compare_exact_trace: true
+max_exact_candidates: 16
+cases:
+- kind: theory
+  family: scaling
+  sizes:
+  - 10
+  - 60
+  - 200
+- kind: theory
+  family: triangle
+  sizes:
+  - 10
+  - 60
+  - 200
+- kind: theory
+  family: exponential_deficit
+  sizes:
+  - 5
+  - 20
+  - 45
+- kind: theory
+  family: greedy_lower_bound
+  sizes:
+  - 2
+  - 3
+  - 4
+  - 5

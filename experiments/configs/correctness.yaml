@@ -1,0 +1,67 @@
+schema: 1
+name: correctness
+classification: validation
+seeds:
+- 7
+repetitions: 1
+timeout_seconds: 60
+output_dir: results
+algorithms:
+- name: reference
+  arithmetic: exact
+- name: optimized
+  arithmetic: exact
+- name: optimized
+  arithmetic: float
+- name: reference
+  arithmetic: float
+- name: exact
+  arithmetic: exact
+compare_optimum: true
+compare_exact_trace: true
+max_exact_candidates: 16
+cases:
+- kind: theory
+  family: path_example
+  sizes:
+  - 0
+- kind: theory
+  family: path_nonuniform
+  sizes:
+  - 0
+- kind: synthetic
+  family: path
+  sizes:
+  - 5
+  - 8
+  graph_params: {}
+  thresholds: &id001
+    distribution: uniform_grid
+    denominator: 10
+  leaders:
+    strategy: random
+    count: 1
+- kind: synthetic
+  family: erdos_renyi
+  sizes:
+  - 6
+  graph_params:
+    p: 0.5
+  thresholds: *id001
+  leaders:
+    strategy: random
+    count: 1
+- kind: synthetic
+  family: stochastic_block
+  sizes:
+  - 8
+  graph_params:
+    blocks: 2
+    p_in: 0.8
+    p_out: 0.4
+  thresholds:
+    distribution: binary
+    p_one: 1/2
+  leaders:
+    strategy: random
+    count: 1

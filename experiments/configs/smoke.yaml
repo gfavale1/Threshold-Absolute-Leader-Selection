@@ -1,0 +1,40 @@
+schema: 1
+name: smoke
+classification: validation
+seeds:
+- 7
+repetitions: 1
+timeout_seconds: 45
+output_dir: results
+algorithms:
+- name: optimized
+  arithmetic: exact
+- name: optimized
+  arithmetic: float
+compare_optimum: true
+compare_exact_trace: true
+max_exact_candidates: 16
+cases:
+- kind: theory
+  family: path_nonuniform
+  sizes:
+  - 0
+- kind: theory
+  family: triangle
+  sizes:
+  - 60
+- kind: theory
+  family: greedy_lower_bound
+  sizes:
+  - 2
+- kind: synthetic
+  family: path
+  sizes:
+  - 5
+  graph_params: {}
+  thresholds:
+    distribution: constant
+    value: 1/2
+  leaders:
+    strategy: random
+    count: 1
